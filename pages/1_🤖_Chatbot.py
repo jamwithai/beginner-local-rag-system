@@ -17,23 +17,28 @@ setup_logging()  # Configures logging for the application
 logger = logging.getLogger(__name__)
 
 # Set page configuration
-st.set_page_config(page_title="Jam with AI - Chatbot", page_icon="🤖")
+st.set_page_config(page_title="MariQ AI - Personal Chatbot", page_icon="🤖")
 
 # Apply custom CSS
 st.markdown(
     """
     <style>
     /* Main background and text colors */
-    body { background-color: #f0f8ff; color: #002B5B; }
-    .sidebar .sidebar-content { background-color: #006d77; color: white; padding: 20px; border-right: 2px solid #003d5c; }
-    .sidebar h2, .sidebar h4 { color: white; }
-    .block-container { background-color: white; border-radius: 10px; padding: 20px; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); }
-    .footer-text { font-size: 1.1rem; font-weight: bold; color: black; text-align: center; margin-top: 10px; }
-    .stButton button { background-color: #118ab2; color: white; border-radius: 5px; padding: 10px 20px; font-size: 16px; }
-    .stButton button:hover { background-color: #07a6c2; color: white; }
-    h1, h2, h3, h4 { color: #006d77; }
-    .stChatMessage { background-color: #e0f7fa; color: #006d77; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
-    .stChatMessage.user { background-color: #118ab2; color: white; }
+    body { background-color: #f8fafc; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .sidebar .sidebar-content { background-color: #0f172a; color: #ffffff; padding: 20px; border-right: 2px solid rgba(15,23,42,0.06); }
+    .sidebar h2, .sidebar h4 { color: #ffffff; }
+    .block-container { background-color: #ffffff; border-radius: 12px; padding: 22px; box-shadow: 0 8px 24px rgba(2,6,23,0.06); border: 1px solid rgba(2,6,23,0.04); }
+    .footer-text { font-size: 1rem; font-weight: 600; color: #475569; text-align: center; margin-top: 12px; }
+    .stButton button { background-color: #0ea5a0; color: #ffffff; border-radius: 8px; padding: 10px 18px; font-size: 15px; border: none; }
+    .stButton button:hover { background-color: #089e95; color: #ffffff; }
+    .stButton button:focus { outline: 2px solid rgba(14,165,160,0.25); }
+    h1, h2, h3, h4 { color: #0f172a; }
+    .stChatMessage { background-color: #eef2ff; color: #3730a3; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .stChatMessage.user { background-color: #0ea5a0; color: #ffffff; }
+    /* Improve contrast for links and inline code */
+    .stMarkdown a { color: #0ea5a0; text-decoration: none; }
+    .stMarkdown a:hover { text-decoration: underline; }
+    .stMarkdown code { background: rgba(2,6,23,0.04); padding: 2px 6px; border-radius: 4px; color: #0f172a; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -44,7 +49,7 @@ logger.info("Custom CSS applied.")
 # Main chatbot page rendering function
 def render_chatbot_page() -> None:
     # Set up a placeholder at the very top of the main content area
-    st.title("Jam with AI - Chatbot 🤖")
+    st.title("MariQ AI - Personal Chatbot 🤖")
     model_loading_placeholder = st.empty()
 
     # Initialize session state variables for chatbot settings
@@ -83,7 +88,7 @@ def render_chatbot_page() -> None:
     )
 
     # Display logo or placeholder
-    logo_path = "images/jamwithai_logo.png"
+    logo_path = "images/mariqai_logo.png"
     if os.path.exists(logo_path):
         st.sidebar.image(logo_path, width=220)
         logger.info("Logo displayed.")
@@ -93,7 +98,7 @@ def render_chatbot_page() -> None:
 
     # Sidebar headers and footer
     st.sidebar.markdown(
-        "<h2 style='text-align: center;'>Jam with AI</h2>", unsafe_allow_html=True
+        "<h2 style='text-align: center;'>MariQ AI</h2>", unsafe_allow_html=True
     )
     st.sidebar.markdown(
         "<h4 style='text-align: center;'>Your Conversational Platform</h4>",
@@ -104,7 +109,7 @@ def render_chatbot_page() -> None:
     st.sidebar.markdown(
         """
         <div class="footer-text">
-            © 2025 Jam with AI
+            © 2025 MariQ AI
         </div>
         """,
         unsafe_allow_html=True,

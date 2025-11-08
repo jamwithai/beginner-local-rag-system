@@ -10,7 +10,7 @@ Welcome to the **Local LLM-based Retrieval-Augmented Generation (RAG) System**! 
 - **Easy Integration with LLMs**: Leverage local LLMs for personalized, context-aware responses.
 
 ### 🚀 Get Started
-1. Clone the repo: `git clone https://github.com/JAMwithAI/build_your_local_RAG_system.git`
+1. Clone the repo: `git clone https://github.com/mariqai/build_your_local_RAG_system.git`
 2. Install dependencies: `pip install -r requirements.txt`
 3. Configure `constants.py` for embedding models and OpenSearch settings.
 4. Run the Streamlit app: `streamlit run welcome.py`
@@ -18,9 +18,9 @@ Welcome to the **Local LLM-based Retrieval-Augmented Generation (RAG) System**! 
 ### 📘 Blog Guide
 For a detailed walkthrough of the setup and code, check out our blog:
 
-[**Build a Local LLM-based RAG System for Your Personal Documents - Part 1**](https://jamwithai.substack.com/p/build-a-local-llm-based-rag-system)
+[**Build a Local LLM-based RAG System for Your Personal Documents - Part 1**](https://mariqai.substack.com/p/build-a-local-llm-based-rag-system)
 
-[**Build a Local LLM-based RAG System for Your Personal Documents - Part 2: The Guide**](https://jamwithai.substack.com/p/build-a-local-llm-based-rag-system-628)
+[**Build a Local LLM-based RAG System for Your Personal Documents - Part 2: The Guide**](https://mariqai.substack.com/p/build-a-local-llm-based-rag-system-628)
 
 ---
 

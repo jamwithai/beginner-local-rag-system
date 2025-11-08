@@ -1,0 +1,229 @@
+2025-11-08 13:37:33,407 - INFO - Applied custom CSS styling.
+2025-11-08 13:37:33,643 - INFO - Logo displayed.
+2025-11-08 13:37:33,645 - INFO - Displayed sidebar content.
+2025-11-08 13:37:33,646 - INFO - Displayed main welcome content.
+2025-11-08 13:37:51,843 - INFO - Custom CSS applied.
+2025-11-08 13:37:51,846 - INFO - OpenSearch client initialized.
+2025-11-08 13:37:51,849 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:37:52,076 - INFO - PUT http://localhost:9200/documents [status:200 request:0.219s]
+2025-11-08 13:37:52,077 - INFO - Created index documents: {'acknowledged': True, 'shards_acknowledged': True, 'index': 'documents'}
+2025-11-08 13:37:52,094 - INFO - Logo displayed.
+2025-11-08 13:37:52,094 - INFO - Sidebar configured with headers and footer.
+2025-11-08 13:37:52,097 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2025-11-08 13:37:52,101 - INFO - Use pytorch device_name: cpu
+2025-11-08 13:37:52,102 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2025-11-08 13:38:11,206 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2025-11-08 13:38:11,207 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2025-11-08 13:38:11,748 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2025-11-08 13:38:11,749 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2025-11-08 13:38:11,751 - INFO - Embedding model loaded.
+2025-11-08 13:38:18,261 - INFO - OpenSearch client initialized.
+2025-11-08 13:38:18,266 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:38:18,283 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.017s]
+2025-11-08 13:38:18,284 - INFO - Index documents already exists.
+2025-11-08 13:38:18,308 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.024s]
+2025-11-08 13:38:18,310 - INFO - Retrieved document names from OpenSearch.
+2025-11-08 13:39:00,107 - INFO - OpenSearch client initialized.
+2025-11-08 13:39:00,112 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:39:00,125 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.013s]
+2025-11-08 13:39:00,126 - INFO - Index documents already exists.
+2025-11-08 13:39:00,145 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.016s]
+2025-11-08 13:39:00,145 - INFO - Retrieved document names from OpenSearch.
+2025-11-08 13:39:00,154 - INFO - File 'Big data Engineering Question & Answers.pdf' saved to 'uploaded_files/Big data Engineering Question & Answers.pdf'.
+2025-11-08 13:39:04,377 - INFO - Text cleaned.
+2025-11-08 13:39:04,378 - INFO - Text prepared for chunking.
+2025-11-08 13:39:04,382 - INFO - Text split into 274 chunks with chunk size 300 and overlap 100.
+2025-11-08 13:40:16,810 - INFO - Generated embeddings for 274 text chunks.
+2025-11-08 13:40:16,811 - INFO - OpenSearch client initialized.
+2025-11-08 13:40:17,942 - INFO - POST http://localhost:9200/_bulk [status:200 request:1.013s]
+2025-11-08 13:40:17,945 - INFO - Bulk indexed 274 documents into index documents with 0 errors.
+2025-11-08 13:40:17,947 - INFO - File 'Big data Engineering Question & Answers.pdf' uploaded and indexed.
+2025-11-08 13:41:39,005 - INFO - Custom CSS applied.
+2025-11-08 13:41:39,008 - INFO - OpenSearch client initialized.
+2025-11-08 13:41:39,011 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:41:39,030 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.018s]
+2025-11-08 13:41:39,030 - INFO - Index documents already exists.
+2025-11-08 13:41:39,066 - INFO - Logo displayed.
+2025-11-08 13:41:39,069 - INFO - Sidebar configured with headers and footer.
+2025-11-08 13:42:32,497 - INFO - Custom CSS applied.
+2025-11-08 13:42:32,504 - INFO - OpenSearch client initialized.
+2025-11-08 13:42:32,508 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:42:32,517 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.008s]
+2025-11-08 13:42:32,517 - INFO - Index documents already exists.
+2025-11-08 13:42:32,540 - INFO - Logo displayed.
+2025-11-08 13:42:32,542 - INFO - Sidebar configured with headers and footer.
+2025-11-08 13:42:32,545 - INFO - User input received.
+2025-11-08 13:42:32,548 - INFO - Performing hybrid search.
+2025-11-08 13:42:32,813 - INFO - OpenSearch client initialized.
+2025-11-08 13:42:33,702 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.888s]
+2025-11-08 13:42:33,703 - INFO - Hybrid search completed for query 'what was the most common questions mentioned' with top_k=5.
+2025-11-08 13:42:33,703 - INFO - Hybrid search completed.
+2025-11-08 13:42:33,703 - INFO - Prompt constructed with context and conversation history.
+2025-11-08 13:42:33,703 - INFO - Streaming response from LLaMA model.
+2025-11-08 13:42:55,603 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-11-08 13:43:09,137 - INFO - Response generated and displayed.
+2025-11-08 13:52:35,115 - INFO - Applied custom CSS styling.
+2025-11-08 13:52:35,393 - INFO - Logo displayed.
+2025-11-08 13:52:35,394 - INFO - Displayed sidebar content.
+2025-11-08 13:52:35,395 - INFO - Displayed main welcome content.
+2025-11-08 13:53:06,934 - INFO - Custom CSS applied.
+2025-11-08 13:53:06,938 - INFO - OpenSearch client initialized.
+2025-11-08 13:53:06,941 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:53:06,947 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.005s]
+2025-11-08 13:53:06,947 - INFO - Index documents already exists.
+2025-11-08 13:53:06,969 - INFO - Logo displayed.
+2025-11-08 13:53:06,971 - INFO - Sidebar configured with headers and footer.
+2025-11-08 13:53:06,973 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2025-11-08 13:53:06,976 - INFO - Use pytorch device_name: cpu
+2025-11-08 13:53:06,976 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2025-11-08 13:53:08,664 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2025-11-08 13:53:08,665 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2025-11-08 13:53:09,175 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2025-11-08 13:53:09,176 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2025-11-08 13:53:09,178 - INFO - Embedding model loaded.
+2025-11-08 13:56:22,353 - INFO - Custom CSS applied.
+2025-11-08 13:56:22,360 - INFO - OpenSearch client initialized.
+2025-11-08 13:56:22,363 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 13:56:22,374 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.011s]
+2025-11-08 13:56:22,374 - INFO - Index documents already exists.
+2025-11-08 13:56:22,399 - INFO - Logo displayed.
+2025-11-08 13:56:22,400 - INFO - Sidebar configured with headers and footer.
+2025-11-08 13:56:22,402 - INFO - User input received.
+2025-11-08 13:56:22,404 - INFO - Performing hybrid search.
+2025-11-08 13:56:22,697 - INFO - OpenSearch client initialized.
+2025-11-08 13:56:22,743 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.045s]
+2025-11-08 13:56:22,744 - INFO - Hybrid search completed for query 'what was the the most common questions ?' with top_k=5.
+2025-11-08 13:56:22,744 - INFO - Hybrid search completed.
+2025-11-08 13:56:22,744 - INFO - Prompt constructed with context and conversation history.
+2025-11-08 13:56:22,745 - INFO - Streaming response from LLaMA model.
+2025-11-08 13:56:39,837 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-11-08 13:56:48,603 - INFO - Response generated and displayed.
+2025-11-08 14:08:01,601 - INFO - Applied custom CSS styling.
+2025-11-08 14:08:01,798 - INFO - Logo displayed.
+2025-11-08 14:08:01,801 - INFO - Displayed sidebar content.
+2025-11-08 14:08:01,802 - INFO - Displayed main welcome content.
+2025-11-08 14:08:24,496 - INFO - Custom CSS applied.
+2025-11-08 14:08:24,500 - INFO - OpenSearch client initialized.
+2025-11-08 14:08:24,503 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:08:24,513 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.009s]
+2025-11-08 14:08:24,515 - INFO - Index documents already exists.
+2025-11-08 14:08:24,549 - INFO - Logo displayed.
+2025-11-08 14:08:24,550 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:08:24,552 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:08:24,558 - INFO - Use pytorch device_name: cpu
+2025-11-08 14:08:24,558 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:08:26,232 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2025-11-08 14:08:26,232 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2025-11-08 14:08:26,756 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2025-11-08 14:08:26,757 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2025-11-08 14:08:26,759 - INFO - Embedding model loaded.
+2025-11-08 14:08:52,087 - INFO - Custom CSS applied.
+2025-11-08 14:08:52,092 - INFO - OpenSearch client initialized.
+2025-11-08 14:08:52,095 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:08:52,106 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.010s]
+2025-11-08 14:08:52,107 - INFO - Index documents already exists.
+2025-11-08 14:08:52,149 - INFO - Logo displayed.
+2025-11-08 14:08:52,153 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:08:52,155 - INFO - User input received.
+2025-11-08 14:08:52,160 - INFO - Performing hybrid search.
+2025-11-08 14:08:52,432 - INFO - OpenSearch client initialized.
+2025-11-08 14:08:52,476 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.042s]
+2025-11-08 14:08:52,477 - INFO - Hybrid search completed for query 'what was the most question?' with top_k=5.
+2025-11-08 14:08:52,477 - INFO - Hybrid search completed.
+2025-11-08 14:08:52,477 - INFO - Prompt constructed with context and conversation history.
+2025-11-08 14:08:52,477 - INFO - Streaming response from LLaMA model.
+2025-11-08 14:09:10,661 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-11-08 14:09:15,801 - INFO - Response generated and displayed.
+2025-11-08 14:19:40,924 - INFO - OpenSearch client initialized.
+2025-11-08 14:19:40,926 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:19:40,939 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.012s]
+2025-11-08 14:19:40,940 - INFO - Index documents already exists.
+2025-11-08 14:19:40,968 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.027s]
+2025-11-08 14:19:40,968 - INFO - Retrieved document names from OpenSearch.
+2025-11-08 14:20:25,120 - INFO - Applied custom CSS styling.
+2025-11-08 14:20:25,160 - INFO - Logo displayed.
+2025-11-08 14:20:25,162 - INFO - Displayed sidebar content.
+2025-11-08 14:20:25,164 - INFO - Displayed main welcome content.
+2025-11-08 14:20:42,454 - INFO - Custom CSS applied.
+2025-11-08 14:20:42,458 - INFO - OpenSearch client initialized.
+2025-11-08 14:20:42,460 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:20:42,475 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.015s]
+2025-11-08 14:20:42,476 - INFO - Index documents already exists.
+2025-11-08 14:20:42,525 - INFO - Logo displayed.
+2025-11-08 14:20:42,528 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:20:49,669 - INFO - OpenSearch client initialized.
+2025-11-08 14:20:49,673 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:20:49,686 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.012s]
+2025-11-08 14:20:49,686 - INFO - Index documents already exists.
+2025-11-08 14:20:49,714 - INFO - POST http://localhost:9200/documents/_search [status:200 request:0.027s]
+2025-11-08 14:20:49,715 - INFO - Retrieved document names from OpenSearch.
+2025-11-08 14:20:52,945 - INFO - Custom CSS applied.
+2025-11-08 14:20:52,947 - INFO - OpenSearch client initialized.
+2025-11-08 14:20:52,955 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:20:52,997 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.041s]
+2025-11-08 14:20:52,998 - INFO - Index documents already exists.
+2025-11-08 14:20:53,199 - INFO - Logo displayed.
+2025-11-08 14:20:53,200 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:30:57,487 - INFO - Applied custom CSS styling.
+2025-11-08 14:30:57,719 - INFO - Logo displayed.
+2025-11-08 14:30:57,721 - INFO - Displayed sidebar content.
+2025-11-08 14:30:57,721 - INFO - Displayed main welcome content.
+2025-11-08 14:31:11,954 - INFO - Custom CSS applied.
+2025-11-08 14:31:11,957 - INFO - OpenSearch client initialized.
+2025-11-08 14:31:11,960 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:31:11,973 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.013s]
+2025-11-08 14:31:11,974 - INFO - Index documents already exists.
+2025-11-08 14:31:12,008 - INFO - Logo displayed.
+2025-11-08 14:31:12,008 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:31:12,010 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:31:12,015 - INFO - Use pytorch device_name: cpu
+2025-11-08 14:31:12,015 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:31:13,718 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2025-11-08 14:31:13,719 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2025-11-08 14:31:14,229 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2025-11-08 14:31:14,230 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2025-11-08 14:31:14,231 - INFO - Embedding model loaded.
+2025-11-08 14:31:30,769 - INFO - Custom CSS applied.
+2025-11-08 14:31:30,773 - INFO - OpenSearch client initialized.
+2025-11-08 14:31:30,778 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:31:30,791 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.011s]
+2025-11-08 14:31:30,791 - INFO - Index documents already exists.
+2025-11-08 14:31:30,838 - INFO - Logo displayed.
+2025-11-08 14:31:30,840 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:31:30,842 - INFO - User input received.
+2025-11-08 14:31:30,845 - INFO - Performing hybrid search.
+2025-11-08 14:31:31,119 - INFO - OpenSearch client initialized.
+2025-11-08 14:31:31,181 - INFO - POST http://localhost:9200/documents/_search?search_pipeline=nlp-search-pipeline [status:200 request:0.060s]
+2025-11-08 14:31:31,181 - INFO - Hybrid search completed for query 'what was the most common question' with top_k=5.
+2025-11-08 14:31:31,181 - INFO - Hybrid search completed.
+2025-11-08 14:31:31,181 - INFO - Prompt constructed with context and conversation history.
+2025-11-08 14:31:31,181 - INFO - Streaming response from LLaMA model.
+2025-11-08 14:31:48,689 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-11-08 14:31:52,469 - INFO - Response generated and displayed.
+2025-11-08 14:33:07,011 - INFO - Applied custom CSS styling.
+2025-11-08 14:33:07,205 - INFO - Logo displayed.
+2025-11-08 14:33:07,207 - INFO - Displayed sidebar content.
+2025-11-08 14:33:07,209 - INFO - Displayed main welcome content.
+2025-11-08 14:39:33,415 - INFO - Custom CSS applied.
+2025-11-08 14:39:33,418 - INFO - OpenSearch client initialized.
+2025-11-08 14:39:33,421 - INFO - Index configuration loaded from src/index_config.json.
+2025-11-08 14:39:33,429 - INFO - HEAD http://localhost:9200/documents [status:200 request:0.008s]
+2025-11-08 14:39:33,430 - INFO - Index documents already exists.
+2025-11-08 14:39:33,461 - INFO - Logo displayed.
+2025-11-08 14:39:33,462 - INFO - Sidebar configured with headers and footer.
+2025-11-08 14:39:33,464 - INFO - Loading embedding model from path: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:39:33,468 - INFO - Use pytorch device_name: cpu
+2025-11-08 14:39:33,468 - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+2025-11-08 14:39:35,046 - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2025-11-08 14:39:35,047 - INFO - Model llama3.2:1b not found locally. Pulling the model...
+2025-11-08 14:39:35,588 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/pull "HTTP/1.1 200 OK"
+2025-11-08 14:39:35,589 - INFO - Model llama3.2:1b has been pulled and is now available locally.
+2025-11-08 14:39:35,590 - INFO - Embedding model loaded.
+2025-11-08 14:40:05,236 - INFO - Applied custom CSS styling.
+2025-11-08 14:40:05,282 - INFO - Logo displayed.
+2025-11-08 14:40:05,284 - INFO - Displayed sidebar content.
+2025-11-08 14:40:05,284 - INFO - Displayed main welcome content.
+2025-11-08 14:44:46,557 - INFO - Applied custom CSS styling.
+2025-11-08 14:44:46,786 - INFO - Logo displayed.
+2025-11-08 14:44:46,788 - INFO - Displayed sidebar content.
+2025-11-08 14:44:46,790 - INFO - Displayed main welcome content.

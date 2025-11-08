@@ -20,7 +20,7 @@ setup_logging()  # Set up centralized logging configuration
 logger = logging.getLogger(__name__)
 
 # Set page config with title, icon, and layout
-st.set_page_config(page_title="Jam with AI - Upload Documents", page_icon="📂")
+st.set_page_config(page_title="MariQ AI- Upload Documents", page_icon="📂")
 
 # Custom CSS to style the page and sidebar
 st.markdown(
@@ -43,7 +43,7 @@ st.markdown(
 )
 
 # Add a logo (replace with your own image file path or URL)
-logo_path = "images/jamwithai_logo.png"  # Replace with your logo file
+logo_path = "images/mariqai_logo.png"  # Replace with your logo file
 if os.path.exists(logo_path):
     st.sidebar.image(logo_path, width=220)
 else:
@@ -52,7 +52,7 @@ else:
 
 # Sidebar header
 st.sidebar.markdown(
-    "<h2 style='text-align: center;'>Jam with AI</h2>", unsafe_allow_html=True
+    "<h2 style='text-align: center;'>MariQ AI</h2>", unsafe_allow_html=True
 )
 st.sidebar.markdown(
     "<h4 style='text-align: center;'>Your Document Assistant</h4>",
@@ -63,7 +63,7 @@ st.sidebar.markdown(
 st.sidebar.markdown(
     """
     <div class="footer-text">
-        © 2025 Jam with AI
+        © 2025 MariQ AI
     </div>
     """,
     unsafe_allow_html=True,
