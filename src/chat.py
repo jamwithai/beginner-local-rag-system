@@ -26,7 +26,8 @@ def ensure_model_pulled(model: str) -> bool:
         bool: True if the model is available or successfully pulled, False if an error occurs.
     """
     try:
-        available_models = ollama.list()
+        available_model_list = ollama.list()
+        available_models = {m["model"] for m in available_model_list.get("models", [])}
         if model not in available_models:
             logger.info(f"Model {model} not found locally. Pulling the model...")
             ollama.pull(model)
