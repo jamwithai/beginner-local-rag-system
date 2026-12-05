@@ -26,7 +26,7 @@ def ensure_model_pulled(model: str) -> bool:
         bool: True if the model is available or successfully pulled, False if an error occurs.
     """
     try:
-        available_models = ollama.list()
+        available_models = [m["name"] for m in ollama.list().get("models", [])]
         if model not in available_models:
             logger.info(f"Model {model} not found locally. Pulling the model...")
             ollama.pull(model)
@@ -131,7 +131,7 @@ def generate_response_streaming(
     if use_hybrid_search:
         logger.info("Performing hybrid search.")
         if ASSYMETRIC_EMBEDDING:
-            prefixed_query = f"passage: {query}"
+            prefixed_query = f"query: {query}"
         else:
             prefixed_query = f"{query}"
         embedding_model = get_embedding_model()

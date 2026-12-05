@@ -1,6 +1,7 @@
 # src/utils.py
 
 import logging
+import os
 import re
 from typing import List
 
@@ -11,6 +12,7 @@ def setup_logging() -> None:
     """
     Configures logging settings for the application, specifying log file, format, and level.
     """
+    os.makedirs(os.path.dirname(LOG_FILE_PATH) or ".", exist_ok=True)
     logging.basicConfig(
         filename=LOG_FILE_PATH,
         filemode="a",
@@ -58,6 +60,9 @@ def chunk_text(text: str, chunk_size: int, overlap: int = 100) -> List[str]:
     Returns:
         List[str]: A list of text chunks.
     """
+    if overlap >= chunk_size:
+        raise ValueError("overlap must be smaller than chunk_size")
+
     # Clean the text before chunking
     text = clean_text(text)
     logging.info("Text prepared for chunking.")
@@ -72,6 +77,8 @@ def chunk_text(text: str, chunk_size: int, overlap: int = 100) -> List[str]:
         chunk_tokens = tokens[start:end]
         chunk_text = " ".join(chunk_tokens)
         chunks.append(chunk_text)
+        if end >= len(tokens):
+            break
         start = end - overlap  # Move back by 'overlap' tokens
 
     logging.info(

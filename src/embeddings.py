@@ -5,7 +5,7 @@ import numpy as np
 import streamlit as st
 from sentence_transformers import SentenceTransformer
 
-from src.constants import EMBEDDING_MODEL_PATH
+from src.constants import ASSYMETRIC_EMBEDDING, EMBEDDING_MODEL_PATH
 from src.utils import setup_logging
 
 # Initialize logger
@@ -36,6 +36,8 @@ def generate_embeddings(chunks: List[str]) -> List[np.ndarray[Any, Any]]:
         List[np.ndarray[Any, Any]]: List of embeddings as numpy arrays for each chunk.
     """
     model = get_embedding_model()
+    if ASSYMETRIC_EMBEDDING:
+        chunks = [f"passage: {chunk}" for chunk in chunks]
     embeddings = [np.array(model.encode(chunk)) for chunk in chunks]
     logger.info(f"Generated embeddings for {len(chunks)} text chunks.")
     return embeddings

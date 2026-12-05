@@ -12,6 +12,7 @@ from src.ingestion import (
     create_index,
     delete_documents_by_document_name,
 )
+from src.ocr import extract_text_from_pdf
 from src.opensearch import get_opensearch_client
 from src.utils import chunk_text, setup_logging
 
@@ -135,8 +136,15 @@ def render_upload_page() -> None:
         del st.session_state["deleted_file"]
 
     # Allow users to upload PDF files
+    # The uploader keeps its files across reruns, so a key that changes after
+    # processing resets it; otherwise a deleted file would be re-indexed.
+    if "uploader_key" not in st.session_state:
+        st.session_state["uploader_key"] = 0
     uploaded_files = st.file_uploader(
-        "Upload PDF documents", type="pdf", accept_multiple_files=True
+        "Upload PDF documents",
+        type="pdf",
+        accept_multiple_files=True,
+        key=f"uploader_{st.session_state['uploader_key']}",
     )
 
     if uploaded_files:
@@ -149,8 +157,7 @@ def render_upload_page() -> None:
                     continue
 
                 file_path = save_uploaded_file(uploaded_file)
-                reader = PdfReader(file_path)
-                text = "".join([page.extract_text() for page in reader.pages])
+                text = extract_text_from_pdf(file_path)  # Falls back to OCR
                 chunks = chunk_text(text, chunk_size=TEXT_CHUNK_SIZE, overlap=100)
                 embeddings = generate_embeddings(chunks)
 
@@ -174,6 +181,7 @@ def render_upload_page() -> None:
                 document_names.append(uploaded_file.name)
                 logger.info(f"File '{uploaded_file.name}' uploaded and indexed.")
 
+        st.session_state["uploader_key"] += 1
         st.success("Files uploaded and indexed successfully!")
 
     if st.session_state["documents"]:
@@ -223,7 +231,7 @@ def save_uploaded_file(uploaded_file) -> str:  # type: ignore
         str: The file path where the uploaded file is saved.
     """
     UPLOAD_DIR = "uploaded_files"
-    file_path = os.path.join(UPLOAD_DIR, uploaded_file.name)
+    file_path = os.path.join(UPLOAD_DIR, os.path.basename(uploaded_file.name))
     with open(file_path, "wb") as f:
         f.write(uploaded_file.getbuffer())
     logger.info(f"File '{uploaded_file.name}' saved to '{file_path}'.")

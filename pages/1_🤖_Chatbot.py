@@ -111,10 +111,6 @@ def render_chatbot_page() -> None:
     )
     logger.info("Sidebar configured with headers and footer.")
 
-    # Display loading spinner at the top of the main content area
-    with model_loading_placeholder.container():
-        st.spinner("Loading models for chat...")
-
     # Load models if not already loaded
     if "embedding_models_loaded" not in st.session_state:
         with model_loading_placeholder:
@@ -152,7 +148,8 @@ def render_chatbot_page() -> None:
                     use_hybrid_search=st.session_state["use_hybrid_search"],
                     num_results=st.session_state["num_results"],
                     temperature=st.session_state["temperature"],
-                    chat_history=st.session_state["chat_history"],
+                    # Exclude the message just appended; it is passed as `prompt`
+                    chat_history=st.session_state["chat_history"][:-1],
                 )
 
             # Stream response content if response_stream is valid

@@ -3,8 +3,9 @@ import logging
 from typing import Any, Dict, List, Tuple
 
 from opensearchpy import OpenSearch, helpers
+from opensearchpy.exceptions import NotFoundError
 
-from src.constants import ASSYMETRIC_EMBEDDING, EMBEDDING_DIMENSION, OPENSEARCH_INDEX
+from src.constants import EMBEDDING_DIMENSION, OPENSEARCH_INDEX
 from src.opensearch import get_opensearch_client
 from src.utils import setup_logging
 
@@ -29,6 +30,44 @@ def load_index_config() -> Dict[str, Any]:
     return config if isinstance(config, dict) else {}
 
 
+SEARCH_PIPELINE_NAME = "nlp-search-pipeline"
+SEARCH_PIPELINE_BODY: Dict[str, Any] = {
+    "description": "Post processor for hybrid search",
+    "phase_results_processors": [
+        {
+            "normalization-processor": {
+                "normalization": {"technique": "min_max"},
+                "combination": {
+                    "technique": "arithmetic_mean",
+                    "parameters": {"weights": [0.3, 0.7]},
+                },
+            }
+        }
+    ],
+}
+
+
+def ensure_search_pipeline(client: OpenSearch) -> None:
+    """
+    Creates the hybrid search pipeline (score normalization) if it does not exist.
+
+    Args:
+        client (OpenSearch): OpenSearch client instance.
+    """
+    try:
+        client.transport.perform_request(
+            "GET", f"/_search/pipeline/{SEARCH_PIPELINE_NAME}"
+        )
+        logger.info(f"Search pipeline {SEARCH_PIPELINE_NAME} already exists.")
+    except NotFoundError:
+        client.transport.perform_request(
+            "PUT",
+            f"/_search/pipeline/{SEARCH_PIPELINE_NAME}",
+            body=SEARCH_PIPELINE_BODY,
+        )
+        logger.info(f"Created search pipeline {SEARCH_PIPELINE_NAME}.")
+
+
 def create_index(client: OpenSearch) -> None:
     """
     Creates an index in OpenSearch using settings and mappings from the configuration file.
@@ -36,6 +75,7 @@ def create_index(client: OpenSearch) -> None:
     Args:
         client (OpenSearch): OpenSearch client instance.
     """
+    ensure_search_pipeline(client)
     index_body = load_index_config()
     if not client.indices.exists(index=OPENSEARCH_INDEX):
         response = client.indices.create(index=OPENSEARCH_INDEX, body=index_body)
@@ -76,17 +116,11 @@ def bulk_index_documents(documents: List[Dict[str, Any]]) -> Tuple[int, List[Any
         embedding_list = doc["embedding"].tolist()
         document_name = doc["document_name"]
 
-        # Prefix each document's text with "passage: " for the asymmetric embedding model
-        if ASSYMETRIC_EMBEDDING:
-            prefixed_text = f"passage: {doc['text']}"
-        else:
-            prefixed_text = f"{doc['text']}"
-
         action = {
             "_index": OPENSEARCH_INDEX,
             "_id": doc_id,
             "_source": {
-                "text": prefixed_text,
+                "text": doc["text"],  # Raw text; any embedding prefix is applied in embeddings.py
                 "embedding": embedding_list,  # Precomputed embedding
                 "document_name": document_name,
             },

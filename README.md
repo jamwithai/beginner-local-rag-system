@@ -13,7 +13,7 @@ Welcome to the **Local LLM-based Retrieval-Augmented Generation (RAG) System**! 
 1. Clone the repo: `git clone https://github.com/JAMwithAI/build_your_local_RAG_system.git`
 2. Install dependencies: `pip install -r requirements.txt`
 3. Configure `constants.py` for embedding models and OpenSearch settings.
-4. Run the Streamlit app: `streamlit run welcome.py`
+4. Run the Streamlit app: `streamlit run Welcome.py`
 
 ### 📘 Blog Guide
 For a detailed walkthrough of the setup and code, check out our blog:
